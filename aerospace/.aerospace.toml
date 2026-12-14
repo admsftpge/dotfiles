@@ -2,6 +2,11 @@
 # Used mainly as a keyboard-driven workspace switcher: one app per workspace,
 # jump straight to it with alt+<number>.
 
+config-version = 2
+
+# Keep these workspaces alive even when empty
+persistent-workspaces = ["1", "2", "3", "4", "5"]
+
 # Start AeroSpace at login
 start-at-login = true
 
