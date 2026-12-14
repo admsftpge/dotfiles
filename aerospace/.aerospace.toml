@@ -72,6 +72,11 @@ run = 'move-node-to-workspace 3'
 if.app-id = 'com.apple.iphonesimulator'
 run = ['layout floating', 'move-node-to-workspace 3']
 
+# Xcode 27+ replaced Simulator with Device Hub, which has its own app id
+[[on-window-detected]]
+if.app-id = 'com.apple.dt.Devices'
+run = ['layout floating', 'move-node-to-workspace 3']
+
 [[on-window-detected]]
 if.app-id = 'com.google.android.studio'
 run = 'move-node-to-workspace 3'
