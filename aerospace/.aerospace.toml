@@ -26,9 +26,9 @@ outer.bottom = 0
 # Jump to a workspace
 alt-1 = 'workspace 1'  # Chrome
 alt-2 = 'workspace 2'  # Ghostty
-alt-3 = 'workspace 3'  # Editor + simulators
+alt-3 = 'workspace 3'  # Editor
 alt-4 = 'workspace 4'  # comms
-alt-5 = 'workspace 5'  # scratch (floating)
+alt-5 = 'workspace 5'  # everything else (floating)
 
 # Send the focused window to a workspace (and follow it there)
 alt-shift-1 = 'move-node-to-workspace 1 --focus-follows-window'
@@ -72,16 +72,6 @@ run = 'move-node-to-workspace 3'
 if.app-id = 'com.microsoft.VSCode'
 run = 'move-node-to-workspace 3'
 
-# Simulators float: phone-shaped windows look wrong stretched across the screen
-[[on-window-detected]]
-if.app-id = 'com.apple.iphonesimulator'
-run = ['layout floating', 'move-node-to-workspace 3']
-
-# Xcode 27+ replaced Simulator with Device Hub, which has its own app id
-[[on-window-detected]]
-if.app-id = 'com.apple.dt.Devices'
-run = ['layout floating', 'move-node-to-workspace 3']
-
 [[on-window-detected]]
 if.app-id = 'com.google.android.studio'
 run = 'move-node-to-workspace 3'
@@ -96,12 +86,8 @@ run = 'move-node-to-workspace 4'
 if.app-id = 'com.tinyspeck.slackmacgap'
 run = 'move-node-to-workspace 4'
 
-# Scratch on 5: notes, music, whatever is temporary - floating, so windows
-# keep whatever size suits them
+# Everything else (simulators, notes, Finder...) goes to 5, floating so windows
+# keep their own size. Keep this last: the first matching rule wins.
 [[on-window-detected]]
-if.app-id = 'md.obsidian'
+if = 'true'
 run = ['layout floating', 'move-node-to-workspace 5']
-
-[[on-window-detected]]
-if.workspace = '5'
-run = 'layout floating'
